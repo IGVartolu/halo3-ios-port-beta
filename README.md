@@ -37,7 +37,7 @@ Ipad mini 8 IOS 27.2 (iPhone support is new in build 112: being tested)
 ## Changelog
 
 **Build 112** (latest, `Halo3-2.0.0-112.ipa`)
-- iPhone support: installs on iPhone and iPad; touch buttons scaled for iPhone screens
+- iPhone support: installs on iPhone and iPad; touch buttons scaled for iPhone screens (not tested yet)
 
 **Build 111**
 - New: Preparing shaders screen after Play (all shaders ready in ~1-2 s, no shader stutter), much faster
