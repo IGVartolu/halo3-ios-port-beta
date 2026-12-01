@@ -7,38 +7,37 @@ arm64 and runs directly on iPadOS, with graphics on Metal (through MoltenVK) and
 > Playing requires your **own Halo 3 Xbox 360 disc + Shaders pack**. Halo is a trademark of Microsoft. This project is not
 > affiliated with Microsoft, 343 Industries or Bungie.
 
-## Status: BETA (v2.0.0, build 82)
+## Status: BETA (v2.0.0, build 111)
 Tested on :
 Ipad mini 8 IOS 27.2
 
 **Works**
-- Boot, menus and the campaign lobby; **Sierra 117 is playable**
+- Boot, menus and the campaign; **Sierra 117 and Crow's Nest are playable**
 - Shooting, AI, cutscenes, sound and checkpoints
+- **30 fps** in campaign play at 1152 x 640; a sharper **1728 x 960** option (25-30 fps) and 2304 x 1280
+- **No shader stutter**: all known shaders are prepared right after Play ("Preparing shaders", about 1-2 s;
+  a few seconds on the first launch after an update), so missions and cutscenes start smooth
+- A shader backup in the app's folder, and a button to save it elsewhere
 - Touch controls: a floating joystick, drag-to-look with adjustable look speed, a D-pad and an editable
   layout; Bluetooth game controllers are supported too
 - App switching: graphics and sound pause and resume
-- 30 fps in normal play; an experimental 60 game-ticks-per-second mode
 - A native launcher with settings, disc and shader-pack checks, and a Metal-style performance HUD
 
 **Known issues**
-- **Busy fights drop to 12-15 fps.** In a big fight the GPU needs about 60-70 ms per frame (quiet scenes:
-  20-30 ms). Measured split of a fight frame:
-  - fixed cost per draw (about 1,600 draws): 26-36 ms, mostly binding each draw's constants through MoltenVK
-  - pixels: 23-32 ms
-  - vertices: 5-11 ms
-- **Stutter in new areas** the first time: shaders compile while you play. They are cached, so the same
-  area is smooth the next time.
+- Heavy fights can dip below 30 fps, especially at 1728 x 960 and above.
+- **Play missions at Frame rate 30.** The experimental 60 mode runs the game twice as fast and can break
+  cutscenes (one kept replaying); it is fine in menus.
+- Shaders a mission has never used are built in the background the first time: an object can appear a moment late.
 - The iPad gets warm quickly in long sessions.
-- The ABI 6 ("bindless") shader pack does not run on iPad (MoltenVK cannot create its bindless tables);
-  the ABI 5 pack is used.
-- Short hitches when new parts of a map stream in.
+- The ABI 6 ("bindless") shader pack does not run on iPad; the ABI 5 pack is used.
 
 ## How it works
 
 1. **Game code.** The decompiled C/C++ is compiled with clang for arm64 and linked into the app. A runtime
    layer keeps the game's 32-bit Xbox pointers inside a 4 GB guest memory block and repairs the rest at
    runtime.
-2. **Graphics.** The decompilation's Vulkan 1.3 renderer runs on Metal through MoltenVK.
+2. **Graphics.** The decompilation's Vulkan 1.3 renderer runs on Metal through MoltenVK (our own build of
+   MoltenVK, with a much faster shader cache lookup).
 3. **Shaders.** The Xbox 360 GPU programs (8,341 of them) are translated ahead of time from Xenos microcode
    to SPIR-V into a **shader pack** that each player builds from their own disc. MoltenVK turns them into
    Metal shaders, and compiled pipelines are cached on the device.
@@ -57,17 +56,18 @@ Ipad mini 8 IOS 27.2
 
 ## Performance work so far
 
-- Game code built at `-O2`; a built-in sampling profiler, a GPU frame trace and in-game GPU tests
-- MoltenVK GPU memory heaps: about half the cost per draw
-- Fewer barriers between the particle updates
-- Graphics options (draw distance, model detail, grass); they turned out not to matter in fights
+- Measured where a frame's GPU time goes (in-game GPU tests and per-pass timing): mostly pixels, compute work
+  for particles and effects, and vertices; the cost per draw turned out small
+- Shaders prepared before playing (only ~1-2 s, thanks to a faster MoltenVK shader lookup) and compiled in the
+  background when new: the stutter in new areas is gone
+- MoltenVK GPU memory heaps, fewer barriers, game code at `-O2`
+- A fractional render scale (1728 x 960) between 1x and 2x
 
 ## Next
 
-- Cheaper constant binding per draw (push descriptors, or fewer rebinds)
-- A render scale below 1x for the 3D world
-- Background shader compiling, so new areas do not stutter
-- Long term: a native Metal renderer instead of MoltenVK
+- A steady 30 fps in heavy fights at 1728 x 960 (cheaper particle and effect updates, fewer copies)
+- 60 fps where it is safe: automatically in the menu, 30 in missions
+- Smoother cutscenes
 
 ## Instructions.
 1. **Install the IPA** with your sideloading tool.
