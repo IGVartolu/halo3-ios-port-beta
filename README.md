@@ -7,16 +7,20 @@ arm64 and runs directly on iPadOS, with graphics on Metal (through MoltenVK) and
 > Playing requires your **own Halo 3 Xbox 360 disc + Shaders pack**. Halo is a trademark of Microsoft. This project is not
 > affiliated with Microsoft, 343 Industries or Bungie.
 
-## Status: BETA (v2.0.0, build 112)
+## Status: BETA (v2.0.0, build 125)
 Tested on :
-Ipad mini 8 IOS 27.2 (iPhone support is new in build 112: being tested)
+Ipad mini 8 IOS 27.2, and iPhone Air (runs; lower frame rates in big levels)
 
 **Works**
-- Boot, menus and the campaign; **Sierra 117 and Crow's Nest are playable**
+- Boot, menus and the campaign; **Sierra 117, Crow's Nest, Outskirts and The Storm are playable**
 - Shooting, AI, cutscenes, sound and checkpoints
 - **30 fps** in campaign play at 1152 x 640; a sharper **1728 x 960** option (25-30 fps) and 2304 x 1280
-- **No shader stutter**: all known shaders are prepared right after Play ("Preparing shaders", about 1-2 s;
-  a few seconds on the first launch after an update), so missions and cutscenes start smooth
+- **Play styles** at the top of the launcher: Best look, Balanced, Cool & battery or Custom, with a recommendation
+  for your device (chip and memory)
+- **Less RAM**: each mission prepares only its own shaders, and the last mission's shaders, textures and buffers are
+  freed when you change mission
+- **Little shader stutter**: each mission's shaders are prepared behind its loading screen, and a mission learns
+  its shaders, so a second visit runs almost without stutter
 - A shader backup in the app's folder, and a button to save it elsewhere
 - Touch controls: a floating joystick, drag-to-look with adjustable look speed, a D-pad and an editable
   layout; Bluetooth game controllers are supported too
@@ -27,16 +31,24 @@ Ipad mini 8 IOS 27.2 (iPhone support is new in build 112: being tested)
 > 1728 x 960 and 2304 x 1280 look sharper but dip more in fights.
 
 **Known issues**
+- **Vehicles jitter or jump** when standing still or touching the ground.
+- The **first visit** to a mission uses a lot more memory (up to about 3 GB) and stutters while it learns; later
+  visits are fine. Devices with 6 GB or less may close on a first visit.
+- The device gets warm after a few minutes of play; Cool & battery helps a little.
 - Heavy fights can dip below 30 fps, especially at 1728 x 960 and above.
 - **Play missions at Frame rate 30.** The experimental 60 mode runs the game twice as fast and can break
   cutscenes (one kept replaying); it is fine in menus.
-- Shaders a mission has never used are built in the background the first time: an object can appear a moment late.
-- The iPad gets warm quickly in long sessions.
 - The ABI 6 ("bindless") shader pack does not run on iPad; the ABI 5 pack is used.
 
 ## Changelog
 
-**Build 112** (latest, `Halo3-2.0.0-112.ipa`)
+**Build 125** (latest, `Halo3-2.0.0-125.ipa`)
+- New: play styles in the launcher, Texture quality (High / Medium), Motion blur switch, a cleaner launcher
+- Improved: much less RAM (about 1.3-1.9 GB in the menu after a mission instead of 2.4 GB+), less heat, less
+  stutter on repeat visits, pipeline cache off by default, mission data preloading fixed
+- Older chips (A15 and earlier): textures are converted automatically (not tested on such a device yet)
+
+**Build 112** (`Halo3-2.0.0-112.ipa`)
 - iPhone support: installs on iPhone and iPad; touch buttons scaled for iPhone screens (not tested yet)
 
 **Build 111**
@@ -80,19 +92,22 @@ Full notes: see [Releases](../../releases).
   background when new: the stutter in new areas is gone
 - MoltenVK GPU memory heaps, fewer barriers, game code at `-O2`
 - A fractional render scale (1728 x 960) between 1x and 2x
+- Memory: per-mission shaders, and the last mission's shaders, textures and buffers freed at each mission change
+- Heat: the game no longer keeps the processor busy while waiting, no big cache writes during play
 
 ## Next
 
-- A steady 30 fps in heavy fights at 1728 x 960 (cheaper particle and effect updates, fewer copies)
+- Less memory on a mission's first visit, so phones stay safe
+- Cheaper particles and effects (the biggest GPU cost in big levels), for less heat
+- A steady 30 fps in heavy fights at 1728 x 960
 - 60 fps where it is safe: automatically in the menu, 30 in missions
-- Smoother cutscenes
 
 ## Instructions.
 1. **Install the IPA** with your sideloading tool.
    - To update later, install *over* the existing app. **Never delete the app**:
      that also deletes your disc files, shader pack and saves.
 2. **Open the app once**, so its folder appears in
-   **Files › On My iPad › Halo 3**.
+   **Files › On My iPad › Halo 3** (on iPhone: **On My iPhone**).
 3. **Put in that Halo 3 folder:**
    - your own original **Halo 3 (Xbox 360) disc image** (`.iso`)
    - the **shader pack** `halo3_shaders.pack`, built from that same disc (Do this with Claude on your PC)
@@ -103,7 +118,8 @@ Full notes: see [Releases](../../releases).
    ✅ *ready*. If it says ❌ *incomplete*, the copy didn't finish:
    delete the file and copy it again (a USB copy via the Apple Devices app or
    iTunes is the most reliable).
-6. Press **Play**.
+6. Pick a **Play style** at the top of the launcher (the recommended one is selected the first time).
+7. Press **Play**.
 
 
 
