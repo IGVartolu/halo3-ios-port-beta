@@ -23,6 +23,9 @@ Ipad mini 8 IOS 27.2
 - App switching: graphics and sound pause and resume
 - A native launcher with settings, disc and shader-pack checks, and a Metal-style performance HUD
 
+> **Tip:** the lower the resolution, the higher and steadier the fps. 1152 x 640 gives the most stable 30 fps;
+> 1728 x 960 and 2304 x 1280 look sharper but dip more in fights.
+
 **Known issues**
 - Heavy fights can dip below 30 fps, especially at 1728 x 960 and above.
 - **Play missions at Frame rate 30.** The experimental 60 mode runs the game twice as fast and can break
