@@ -3,7 +3,7 @@
 A native iOS / iPadOS port of the community Halo 3 decompilation: no emulator. Developed and tested on iPad. The game code is compiled for
 arm64 and runs directly on iPadOS, with graphics on Metal (through MoltenVK) and sound through Core Audio. 
 
-> **This repository contains no game code, no game files and no app builds.** It documents the project.
+> **This repository contains the app builds (IPA) and this documentation: no source code and no game files.**
 > Playing requires your **own Halo 3 Xbox 360 disc + Shaders pack**. Halo is a trademark of Microsoft. This project is not
 > affiliated with Microsoft, 343 Industries or Bungie.
 
