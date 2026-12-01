@@ -7,9 +7,9 @@ arm64 and runs directly on iPadOS, with graphics on Metal (through MoltenVK) and
 > Playing requires your **own Halo 3 Xbox 360 disc + Shaders pack**. Halo is a trademark of Microsoft. This project is not
 > affiliated with Microsoft, 343 Industries or Bungie.
 
-## Status: BETA (v2.0.0, build 111)
+## Status: BETA (v2.0.0, build 112)
 Tested on :
-Ipad mini 8 IOS 27.2
+Ipad mini 8 IOS 27.2 (iPhone support is new in build 112: being tested)
 
 **Works**
 - Boot, menus and the campaign; **Sierra 117 and Crow's Nest are playable**
@@ -33,6 +33,21 @@ Ipad mini 8 IOS 27.2
 - Shaders a mission has never used are built in the background the first time: an object can appear a moment late.
 - The iPad gets warm quickly in long sessions.
 - The ABI 6 ("bindless") shader pack does not run on iPad; the ABI 5 pack is used.
+
+## Changelog
+
+**Build 112** (latest, `Halo3-2.0.0-112.ipa`)
+- iPhone support: installs on iPhone and iPad; touch buttons scaled for iPhone screens
+
+**Build 111**
+- New: Preparing shaders screen after Play (all shaders ready in ~1-2 s, no shader stutter), much faster
+  shader preparation, 1728 x 960 resolution, shader backup, background shader compiling, mission data in memory
+- Improved: Sierra 117 and Crow's Nest at a steady 30 fps (1152 x 640); fights from 12-15 fps to ~25-30 fps;
+  smooth main menu, mission starts and cutscenes
+- Fixed: black boxes at mission start, multi-second stalls when a mission loaded, no sound after Preparing
+  shaders, Resume Solo Game preparing the wrong mission
+
+Full notes: see [Releases](../../releases).
 
 ## How it works
 
