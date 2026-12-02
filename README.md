@@ -49,6 +49,7 @@ iPad mini 8 (A20 Pro), from the game's own logs during normal play:
 | Session | Avg fps | Worst 10% | GPU / frame | Heat |
 |---|---|---|---|---|
 | The Storm, 1152 x 640, 60 fps, high (build 149/150) | **58** | **53** | 15.3 ms | stayed cool (8 min) |
+| The Storm, 1152 x 640, 60 fps, high (build 146, best session so far) | **59** | **55** | 15.1 ms | stayed cool (9 min) |
 | The Storm, 1152 x 640, 60 fps, high (build 141, before 3.0) | 53 | 41 | 18.6 ms | warm after 1:20 |
 | **Record:** The Ark, **1728 x 960**, 60 fps setting, high (build 149) | 33 | 26 | 28.7 ms | **never warm (21 min)** |
 
