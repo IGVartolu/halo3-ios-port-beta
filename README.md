@@ -9,7 +9,7 @@ arm64 and runs directly on iPadOS, with graphics on Metal (through MoltenVK) and
 
 ## Status: BETA (v2.0.0, build 141)
 Tested on:
-- iPad mini 8 (iPadOS 27.2): main test device
+- iPad mini 8 (A20 Pro chip, 12 GB, 120 Hz screen, iPadOS 27.2): main test device
 - iPhone 17 Pro: steady 30 fps on Sierra 117 at high settings
 - iPhone Air (runs; lower frame rates in big levels)
 
@@ -39,7 +39,8 @@ Tested on:
 > dip more in fights.
 
 **Known issues**
-- A **small graphical glitch** sometimes appears on the **Hunter's shooting effect**.
+- **Small graphical glitches** can sometimes appear on the **Hunter's shooting effect** and on the **Scarab**
+  (seen on The Storm).
 - **Frame rate 60** is experimental: big fights run at about 45-55 fps, and the device gets warm within a few minutes.
 - At 30 or 40 the device stays cool much longer than at 60. Cool & battery helps too.
 - The **first visit** to a mission prepares its shaders while you play: a few short hitches the first time, gone on
@@ -50,24 +51,26 @@ Tested on:
 
 ## Performance: The Storm, build by build
 
-From the game's own logs on the iPad, playing **The Storm** from the start (one of the heaviest missions).
-All runs: resolution 1152 x 640. Cutscenes (30 fps by design) are left out of the fps numbers.
+From the game's own logs on the **iPad mini 8 (A20 Pro chip, 12 GB)**, playing **The Storm** from the start (one
+of the heaviest missions). Cutscenes (30 fps by design) are left out of the fps numbers.
 
-| Build | FPS setting | Graphics | Avg fps | Worst 10% | GPU / frame | CPU (render thread avg / peak) | Hitches | RAM (start / peak) | Heat |
-|---|---|---|---|---|---|---|---|---|---|
-| 127 | 60 | high | 52 | 31 | 15.0 ms | 61% / 94% | 3 | 1.9 / 2.5 GB | warm after 0:38 |
-| 129 | 30 | high | 29 | 29 | (capped) | 33% / 75% | 18 in 15 min | 2.3 / 3.6 GB | warm after 4:11 |
-| 130 | 60 | high | 49 | 42 | 17.0 ms | 61% / 99% | 12 | 2.5 / 3.0 GB | stayed cool |
-| 131 | 60 | high | 50 | 42 | 16.9 ms | 73% / 99% | 6 | 2.7 / 3.6 GB | warm after 0:55 |
-| 131 | 60 | low | 54 | 45 | 15.2 ms | 66% / 96% | 3 | 2.7 / 3.6 GB | warm after 0:39 |
-| 140 | 60 | high | 52 | 45 | 18.8 ms | 40% / 82% | 1 | 2.9 / 3.6 GB | warm after 3:45 |
-| **141** | **60** | **high** | **54** | **45** | 18.6 ms | **29% / 76%** | **0** | **2.2 / 2.9 GB** | warm after 0:45 |
+| Build | Resolution | FPS setting | Graphics | Avg fps | Worst 10% | GPU / frame | CPU (render thread avg / peak) | Hitches | RAM (start / peak) | Heat |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 127 | 1152 x 640 | 60 | high | 52 | 31 | 15.0 ms | 61% / 94% | 3 | 1.9 / 2.5 GB | warm after 0:38 |
+| 129 | 1152 x 640 | 30 | high | 29 | 29 | (capped) | 33% / 75% | 18 in 15 min | 2.3 / 3.6 GB | warm after 4:11 |
+| 130 | 1152 x 640 | 60 | high | 49 | 42 | 17.0 ms | 61% / 99% | 12 | 2.5 / 3.0 GB | stayed cool |
+| 131 | 1152 x 640 | 60 | high | 50 | 42 | 16.9 ms | 73% / 99% | 6 | 2.7 / 3.6 GB | warm after 0:55 |
+| 131 | 1152 x 640 | 60 | low | 54 | 45 | 15.2 ms | 66% / 96% | 3 | 2.7 / 3.6 GB | warm after 0:39 |
+| 140 | 1152 x 640 | 60 | high | 52 | 45 | 18.8 ms | 40% / 82% | 1 | 2.9 / 3.6 GB | warm after 3:45 |
+| **141** | **1152 x 640** | **60** | **high** | **54** | **45** | 18.6 ms | **29% / 76%** | **0** | **2.2 / 2.9 GB** | warm after 0:45 |
 
 - **Graphics:** high = draw distance 1x, model detail high, grass on, textures high; low = short, low, off, medium.
 - **Hitches:** frames of 0.25 s or longer during play (not counting the mission's loading); sessions of 3-10 minutes.
 - **RAM start:** 30 seconds into the mission. **Heat:** time in the mission until iPadOS reports "warm"; it never went
   above warm.
 - **GPU** at 30 fps is capped: the iPad lowers its clock to fill each frame, so that number is not comparable.
+- **Resolution:** every run in this table used 1152 x 640, so it does not explain the heat differences; a lower
+  resolution (576 x 320) or Frame rate 30 / 40 means less GPU work and a cooler device.
 
 **What it shows**
 - **Smoothness:** hitches went from 12 to **0**, and the worst 10% of 60 fps play rose from 31 to 45 fps.
@@ -127,7 +130,7 @@ Full notes: see [Releases](../../releases).
 3. **GPU:** particles and effects are the biggest single GPU cost in big fights; cheaper effects would help 60 fps
    and heat.
 4. **Faster first start after an update** (iOS forgets its compiled shaders when the app is reinstalled).
-5. **Hunter effect glitch:** find and fix it.
+5. **Hunter and Scarab effect glitches:** find and fix them.
 
 ## How it works
 
