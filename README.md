@@ -70,8 +70,8 @@ of the heaviest missions). Cutscenes (30 fps by design) are left out of the fps 
 - **Fight load:** how much shooting and action was on screen, measured as effect updates per frame (gunfire,
   plasma and needler shots, contrails, explosions, sparks, all updated every frame). Quiet walking is about 15-40;
   a big firefight with many enemies is 100-220. **Time in big fights** is the share of the session spent at 100+.
-  Every session played through The Storm's big battles (the peaks of 174-218 are the largest firefights, with Hunters
-  and the Scarab). The logs do not count enemies or kills directly.
+  Every session played through The Storm's big battles (the peaks of 174-218 are its largest firefights). The logs
+  do not count enemies or kills directly.
 - **Hitches:** frames of 0.25 s or longer during play (not counting the mission's loading or switching away from the
   app); sessions of 3-15 minutes.
 - **RAM start:** 30 seconds into the mission. **Heat:** time in the mission until iPadOS reports "warm"; it never went
