@@ -9,7 +9,7 @@ arm64 and runs directly on iPadOS, with graphics on Metal (through MoltenVK) and
 
 ## Status: BETA (v2.0.0, build 141)
 Tested on:
-- iPad mini 8 (A20 Pro chip, 12 GB, 120 Hz screen, iPadOS 27.2): main test device
+- iPad mini 8 (A20 Pro chip, 12 GB, 60 Hz screen, iPadOS 27.2): main test device
 - iPhone 17 Pro: steady 30 fps on Sierra 117 at high settings
 - iPhone Air (runs; lower frame rates in big levels)
 
@@ -19,7 +19,8 @@ Tested on:
 - **Vehicles**: the jittering and jumping Warthogs are fixed
 - **Frame rate 30, 40 or 60**:
   - **30** matches the console: the most stable, coolest and best for long sessions
-  - **40** (new): every third refresh of a 120 Hz screen, so perfectly even; a steady 40 on The Ark on iPad
+  - **40** (new): smoother than 30 and cooler than 60; a steady 40 on The Ark on iPad. Perfectly even on
+    120 Hz screens (every third refresh); on 60 Hz screens frames alternate between one and two refreshes
   - **60** (experimental): 60 in quiet parts, about 45-55 in big fights, more heat
 - **Cutscenes play correctly at every frame rate**: they run at the game's own 30 and the story continues into the
   next mission
