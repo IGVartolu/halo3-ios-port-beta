@@ -55,18 +55,23 @@ Tested on:
 From the game's own logs on the **iPad mini 8 (A20 Pro chip, 12 GB)**, playing **The Storm** from the start (one
 of the heaviest missions). Cutscenes (30 fps by design) are left out of the fps numbers.
 
-| Build | Resolution | FPS setting | Graphics | Avg fps | Worst 10% | GPU / frame | CPU (render thread avg / peak) | Hitches | RAM (start / peak) | Heat |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 127 | 1152 x 640 | 60 | high | 52 | 31 | 15.0 ms | 61% / 94% | 3 | 1.9 / 2.5 GB | warm after 0:38 |
-| 129 | 1152 x 640 | 30 | high | 29 | 29 | (capped) | 33% / 75% | 18 in 15 min | 2.3 / 3.6 GB | warm after 4:11 |
-| 130 | 1152 x 640 | 60 | high | 49 | 42 | 17.0 ms | 61% / 99% | 12 | 2.5 / 3.0 GB | stayed cool |
-| 131 | 1152 x 640 | 60 | high | 50 | 42 | 16.9 ms | 73% / 99% | 6 | 2.7 / 3.6 GB | warm after 0:55 |
-| 131 | 1152 x 640 | 60 | low | 54 | 45 | 15.2 ms | 66% / 96% | 3 | 2.7 / 3.6 GB | warm after 0:39 |
-| 140 | 1152 x 640 | 60 | high | 52 | 45 | 18.8 ms | 40% / 82% | 1 | 2.9 / 3.6 GB | warm after 3:45 |
-| **141** | **1152 x 640** | **60** | **high** | **54** | **45** | 18.6 ms | **29% / 76%** | **0** | **2.2 / 2.9 GB** | warm after 0:45 |
-| **141** | **1152 x 640** | **30** | **high** | **29** | **29** | (capped) | **12% / 23%** | **0** | **2.2 / 2.9 GB** | warm after 1:45 |
+| Build | Resolution | FPS setting | Graphics | Fight load (effects avg / peak) | Time in big fights | Avg fps | Worst 10% | GPU / frame | CPU (render thread avg / peak) | Hitches | RAM (start / peak) | Heat |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 127 | 1152 x 640 | 60 | high | 60 / 206 | 11% | 52 | 31 | 15.0 ms | 61% / 94% | 3 | 1.9 / 2.5 GB | warm after 0:38 |
+| 129 | 1152 x 640 | 30 | high | 106 / 218 | 52% | 29 | 29 | (capped) | 33% / 75% | 18 in 15 min | 2.3 / 3.6 GB | warm after 4:11 |
+| 130 | 1152 x 640 | 60 | high | 112 / 204 | 66% | 49 | 42 | 17.0 ms | 61% / 99% | 12 | 2.5 / 3.0 GB | stayed cool |
+| 131 | 1152 x 640 | 60 | high | 93 / 212 | 45% | 50 | 42 | 16.9 ms | 73% / 99% | 6 | 2.7 / 3.6 GB | warm after 0:55 |
+| 131 | 1152 x 640 | 60 | low | 93 / 214 | 46% | 54 | 45 | 15.2 ms | 66% / 96% | 3 | 2.7 / 3.6 GB | warm after 0:39 |
+| 140 | 1152 x 640 | 60 | high | 87 / 174 | 38% | 52 | 45 | 18.8 ms | 40% / 82% | 1 | 2.9 / 3.6 GB | warm after 3:45 |
+| **141** | **1152 x 640** | **60** | **high** | 95 / 186 | 47% | **54** | **45** | 18.6 ms | **29% / 76%** | **0** | **2.2 / 2.9 GB** | warm after 0:45 |
+| **141** | **1152 x 640** | **30** | **high** | 85 / 184 | 33% | **29** | **29** | (capped) | **12% / 23%** | **0** | **2.2 / 2.9 GB** | warm after 1:45 |
 
 - **Graphics:** high = draw distance 1x, model detail high, grass on, textures high; low = short, low, off, medium.
+- **Fight load:** how much shooting and action was on screen, measured as effect updates per frame (gunfire,
+  plasma and needler shots, contrails, explosions, sparks, all updated every frame). Quiet walking is about 15-40;
+  a big firefight with many enemies is 100-220. **Time in big fights** is the share of the session spent at 100+.
+  Every session played through The Storm's big battles (the peaks of 174-218 are the largest firefights, with Hunters
+  and the Scarab). The logs do not count enemies or kills directly.
 - **Hitches:** frames of 0.25 s or longer during play (not counting the mission's loading or switching away from the
   app); sessions of 3-15 minutes.
 - **RAM start:** 30 seconds into the mission. **Heat:** time in the mission until iPadOS reports "warm"; it never went
