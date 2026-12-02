@@ -27,13 +27,15 @@ Tested on the **iPad mini 8** (A20 Pro, main test device), **iPhone 17 Pro** and
 > **Tip:** 1152 x 640 at Frame rate 30 or 40 gives the steadiest play. 1728 x 960 and higher look sharper; there the
 > GPU sets the pace at about 30 fps.
 
-**Known issues**
+**Known issues** (in build 150; the Scarab and tank issues are seen on The Storm, the only mission tested for them so far)
 - **Scorpion tank:** a shell fired at the ground or at an enemy can also damage your own tank and push it backwards.
-  Being measured (the next build logs what each shell hits).
-- **Guilty Spark (the Oracle):** his shooting sound glitches (also when he shoots the door) and his beam effect can be
-  missing. Being measured.
-- **Hunters:** a small glitch on their shooting effect, and at 60 fps their shooting sound can glitch.
-- **Scarab:** small graphical glitches (seen on The Storm).
+- **Scarab:** it does not respond well, and the enemies that try to get out of it glitch away downwards. Small
+  graphical glitches on it too.
+- **Hunters:** their shooting sound glitches (mostly at 60 fps), and a small glitch on their shooting effect.
+- **Guilty Spark (the Oracle):** the sound of his eye beam glitches (also when he shoots the door), and the beam effect
+  can be missing.
+- The tank, Hunter and Oracle issues are being measured: the next build logs what each shell hits, sounds that cut
+  out, and beam drawing.
 - **iPhones** have less GPU headroom than the iPad: on big levels like Outskirts an iPhone 17 Pro holds 30 fps most of
   the time but dips to about 20 in heavy moments.
 - The **first visit** to a mission has a few short hitches while it prepares its shaders; later visits are smooth.
