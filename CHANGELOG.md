@@ -8,17 +8,14 @@
 - **Loading screens**: the game rests between checks instead of spinning (CPU 55% -> 7%), in every play style
 - **App icon on iPhone** (it was missing; iPads already had it)
 - Play-style options follow the last style you picked, also after you change a setting (like 60 fps)
-- Less CPU: streamed data is no longer hash-checked twice; touch is read at the game's frame rate
-- New measurements in the log: effect time per frame, why drawing passes end, depth saves, loading waits, repeated
-  level loads
+- Less CPU in play
 
 **Build 141** (`Halo3-2.0.0-141.ipa`)
-- Less CPU work in fights: MoltenVK no longer walks thousands of buffers for every pass
-- Less RAM: missions prepare only the shaders they really use (at most 8,000), on every device
+- Less CPU work in fights
+- Less RAM: missions prepare only the shaders they really use
 
 **Build 140**
-- "GPU memory heaps: off" now really turns heaps off, and MoltenVK registers far fewer resources per pass: the
-  busiest CPU thread at 60 fps dropped from up to 99% to 82%
+- "GPU memory heaps: off" now really works; the busiest CPU thread at 60 fps dropped from up to 99% to 82%
 
 **Build 139**
 - Resolution 576 x 320 (for older iPhones; experimental)
@@ -37,15 +34,13 @@
 
 **Build 125**
 - New: play styles in the launcher, Texture quality (High / Medium), Motion blur switch, a cleaner launcher
-- Improved: much less RAM (about 1.3-1.9 GB in the menu after a mission instead of 2.4 GB+), less heat, less
-  stutter on repeat visits, pipeline cache off by default, mission data preloading fixed
+- Improved: much less RAM, less heat, less stutter on repeat visits
 
 **Build 112**
 - iPhone support: installs on iPhone and iPad; touch buttons scaled for iPhone screens
 
 **Build 111**
-- New: Preparing shaders screen after Play, much faster shader preparation, 1728 x 960 resolution, shader backup,
-  background shader compiling, mission data in memory
+- New: Preparing shaders screen, much faster shader preparation, 1728 x 960 resolution, shader backup
 - Improved: Sierra 117 and Crow's Nest at a steady 30 fps (1152 x 640); fights from 12-15 fps to ~25-30 fps
 
 Full notes per build: see [Releases](../../releases). Back to the [main page](README.md).
