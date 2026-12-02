@@ -64,9 +64,11 @@ of the heaviest missions). Cutscenes (30 fps by design) are left out of the fps 
 | 131 | 1152 x 640 | 60 | low | 54 | 45 | 15.2 ms | 66% / 96% | 3 | 2.7 / 3.6 GB | warm after 0:39 |
 | 140 | 1152 x 640 | 60 | high | 52 | 45 | 18.8 ms | 40% / 82% | 1 | 2.9 / 3.6 GB | warm after 3:45 |
 | **141** | **1152 x 640** | **60** | **high** | **54** | **45** | 18.6 ms | **29% / 76%** | **0** | **2.2 / 2.9 GB** | warm after 0:45 |
+| **141** | **1152 x 640** | **30** | **high** | **29** | **29** | (capped) | **12% / 23%** | **0** | **2.2 / 2.9 GB** | warm after 1:45 |
 
 - **Graphics:** high = draw distance 1x, model detail high, grass on, textures high; low = short, low, off, medium.
-- **Hitches:** frames of 0.25 s or longer during play (not counting the mission's loading); sessions of 3-10 minutes.
+- **Hitches:** frames of 0.25 s or longer during play (not counting the mission's loading or switching away from the
+  app); sessions of 3-15 minutes.
 - **RAM start:** 30 seconds into the mission. **Heat:** time in the mission until iPadOS reports "warm"; it never went
   above warm.
 - **GPU** at 30 fps is capped: the iPad lowers its clock to fill each frame, so that number is not comparable.
@@ -80,7 +82,8 @@ of the heaviest missions). Cutscenes (30 fps by design) are left out of the fps 
 - **RAM:** build 141 is back to **2.2 GB** at the start (from 2.9 GB) and peaks lower (2.9 instead of 3.6 GB).
 - **GPU** is now the limit at 60: 15-19 ms per frame in fights, close to the 16.7 ms a 60 fps frame allows, so big
   fights stay around 45-55.
-- **Heat:** at 60 the iPad turns warm within about a minute in most runs; at 30 it took over 4 minutes.
+- **Heat:** at 60 the iPad turns warm within about a minute in most runs; at 30 after 2-5 minutes.
+- **30 fps on build 141:** a flat 30 (worst 10% also 29), no hitches, and the render thread at only 12% on average.
 
 ### Heat by frame rate
 
@@ -100,9 +103,10 @@ session ever went above warm**. Times are from starting the game.
 | **60** | 131 | The Storm (low, 7 min) | after 1:00 |
 | **60** | 140 | The Storm (high, 9 min) | after 4:45 |
 | **60** | 141 | The Storm (high, 9 min) | after 1:20 |
+| **30** | 141 | The Storm + Floodgate (high, 7 min) | after 2:20 |
 
-**In short:** 60 fps warms the iPad up about **3-4 times faster** than 30 fps. 30 and 40 are the better choice for long
-sessions; 60 is best kept for shorter ones.
+**In short:** at 60 fps the iPad usually turns warm after **1-1.5 min**, at 30 fps after **2:20-4:40**: about **2-4 times
+later**. 30 and 40 are the better choice for long sessions; 60 is best kept for shorter ones.
 
 ## Changelog
 
