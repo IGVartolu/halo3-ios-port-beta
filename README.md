@@ -148,6 +148,20 @@ session ever went above warm**. Times are from starting the game.
 **In short:** up to build 141, 60 fps made the iPad warm after **1-1.5 min**. Since builds 142-143, **60 fps stays
 cool** in 5 of 6 sessions of 7-10 minutes. 30 and 40 remain the coolest choice for very long sessions.
 
+### Record: highest resolution, longest cool session
+
+Build 149 (same game code as 150) on the iPad mini 8 (A20 Pro): **The Ark at 1728 x 960**, Frame rate 60, high
+graphics, Best look, **21 minutes** of play.
+
+| Resolution | Avg fps | Worst 10% | GPU / frame | CPU (drawing thread avg / peak) | Effects avg / peak | Time in big fights | Hitches | RAM (start / peak) | Heat |
+|---|---|---|---|---|---|---|---|---|---|
+| **1728 x 960** | **33** | **26** | 28.7 ms | 21% / 37% | 71 / 236 | 18% | 15 | 1.6 / 3.1 GB | **never warm (21 min)** |
+
+- **The longest session yet without the iPad turning warm**, at 2.25 times the pixels of 1152 x 640.
+- Each 2-minute stretch averaged between 27 and 42 fps; the GPU is the limit here (28.7 ms a frame, a 30 fps frame
+  has 33.3 ms), so at this resolution the game plays at about 30, whatever the Frame rate setting.
+- Hitches: pauses of a quarter second or more, 15 in 21 minutes; the drawing thread is far from busy (21%).
+
 ## Changelog
 
 **Build 150: version 3.0** (latest, `Halo3-3.0.0-150.ipa`)
