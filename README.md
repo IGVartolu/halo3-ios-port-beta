@@ -87,11 +87,19 @@ of the heaviest missions). Cutscenes (30 fps by design) are left out of the fps 
 All sessions on the iPad mini 8 (A20 Pro) at 1152 x 640. "Warm" is what iPadOS reports (its first heat step); **no
 session ever went above warm**. Times are from starting the game.
 
-| Frame rate | Sessions | When it turned warm |
-|---|---|---|
-| **30** | 2 (The Storm, high, 5 and 16 min) | after about **4.5 min** in both; in the long one it cooled down again in the menu |
-| **40** | 2 (Floodgate + The Ark, 17 min, high; The Ark, 5 min, low) | **never** in the 17-minute session; after 3 min in the other |
-| **60** | 6 (The Storm, 3-10 min, mostly high) | after about **1-1.5 min** in 4 sessions, after 4.8 min once, never once |
+| Frame rate | Build | Mission (graphics, length) | When it turned warm |
+|---|---|---|---|
+| **30** | 129 | The Storm (high, 5 min) | after 4:40 |
+| **30** | 129 | The Storm (high, 16 min) | after 4:40; cooled down in the menu, warm again after 10:55 |
+| **40** | 134 | Floodgate + The Ark (high, 17 min) | **never** |
+| **40** | 138 | The Ark (low, 5 min) | after 3:05 |
+| **60** | 127 | The Storm (high, 3 min) | after 1:00 |
+| **60** | 130 | The Storm (high, 8 min) | **never** |
+| **60** | 131 | The Storm (high, 10 min) | after 1:25 |
+| **60** | 131 | The Storm (high, heaps off, 9 min) | after 1:10 |
+| **60** | 131 | The Storm (low, 7 min) | after 1:00 |
+| **60** | 140 | The Storm (high, 9 min) | after 4:45 |
+| **60** | 141 | The Storm (high, 9 min) | after 1:20 |
 
 **In short:** 60 fps warms the iPad up about **3-4 times faster** than 30 fps. 30 and 40 are the better choice for long
 sessions; 60 is best kept for shorter ones.
