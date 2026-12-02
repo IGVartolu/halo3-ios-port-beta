@@ -50,32 +50,33 @@ Tested on:
 
 ## Performance: The Storm, build by build
 
-Measured from the game's own logs on the iPad during normal play of **The Storm** (one of the heaviest missions).
-"Mode" is the launcher's Frame rate; the 60 fps rows use high settings unless noted. Cutscenes (30 by design) are
-left out of the fps numbers.
+From the game's own logs on the iPad, playing **The Storm** from the start (one of the heaviest missions).
+All runs: resolution 1152 x 640. Cutscenes (30 fps by design) are left out of the fps numbers.
 
-| Build | Mode | Avg fps | Worst 10% | Time at target | GPU per frame | Busiest CPU thread (avg / peak) | Hitches of 0.25 s+ | RAM 30 s in / peak |
-|---|---|---|---|---|---|---|---|---|
-| 127 | 60 | 52.1 | 31.2 | 42% | 15.0 ms | 61% / 94% | 3 in 3 min | 1.9 / 2.6 GB |
-| 129 | 30 | 29.1 | 28.5 | 96% | (30 fps cap*) | 26% / 59% | 5 in 5 min | 2.3 / 3.1 GB |
-| 129 | 30 (long session) | 29.2 | 28.5 | 92% | (30 fps cap*) | 37% / 75% | 17 in 15 min | 2.3 / 3.7 GB |
-| 130 | 60 | 49.2 | 41.7 | 17% | 17.0 ms | 62% / 99% | 12 in 7 min | 2.5 / 3.1 GB |
-| 131 | 60 | 50.2 | 41.7 | 20% | 16.9 ms | 73% / 99% | 6 in 10 min | 2.8 / 3.7 GB |
-| 131 | 60, low settings | 53.9 | 45.1 | 35% | 15.2 ms | 66% / 96% | 3 in 6 min | 2.8 / 3.7 GB |
-| 140 | 60 | 52.2 | 45.3 | 27% | 18.8 ms | **47% / 82%** | **1 in 7 min** | 3.0 / 3.7 GB |
+| Build | FPS setting | Graphics | Avg fps | Worst 10% | GPU / frame | CPU (render thread avg / peak) | Hitches | RAM (start / peak) | Heat |
+|---|---|---|---|---|---|---|---|---|---|
+| 127 | 60 | high | 52 | 31 | 15.0 ms | 61% / 94% | 3 | 1.9 / 2.5 GB | warm after 0:38 |
+| 129 | 30 | high | 29 | 29 | (capped) | 33% / 75% | 18 in 15 min | 2.3 / 3.6 GB | warm after 4:11 |
+| 130 | 60 | high | 49 | 42 | 17.0 ms | 61% / 99% | 12 | 2.5 / 3.0 GB | stayed cool |
+| 131 | 60 | high | 50 | 42 | 16.9 ms | 73% / 99% | 6 | 2.7 / 3.6 GB | warm after 0:55 |
+| 131 | 60 | low | 54 | 45 | 15.2 ms | 66% / 96% | 3 | 2.7 / 3.6 GB | warm after 0:39 |
+| 140 | 60 | high | 52 | 45 | 18.8 ms | 40% / 82% | 1 | 2.9 / 3.6 GB | warm after 3:45 |
+| **141** | **60** | **high** | **54** | **45** | 18.6 ms | **29% / 76%** | **0** | **2.2 / 2.9 GB** | warm after 0:45 |
 
-\* At the 30 fps cap the iPad lowers its GPU clock to fill each frame, so the GPU time is not a measure of work there.
+- **Graphics:** high = draw distance 1x, model detail high, grass on, textures high; low = short, low, off, medium.
+- **Hitches:** frames of 0.25 s or longer during play (not counting the mission's loading); sessions of 3-10 minutes.
+- **RAM start:** 30 seconds into the mission. **Heat:** time in the mission until iPadOS reports "warm"; it never went
+  above warm.
+- **GPU** at 30 fps is capped: the iPad lowers its clock to fill each frame, so that number is not comparable.
 
-**What the numbers show**
-- **30 fps** has been steady for a long time: 92-96% of the time at target.
-- **Smoothness:** the "worst 10%" at 60 rose from 31 to 45 fps, and hitches dropped from 12 to 1 in a session. The
-  shader-building fix of build 135 removed most of them (on The Ark, 49 freezes in build 134 became 2 in build 138).
-- **CPU:** the busiest CPU thread went from up to 99% to 82% at 60 fps in build 140; build 141 takes out the next
-  big part (about a third of what is left).
-- **RAM** crept up with every visit to The Storm, because its list of shaders grew (6,055 -> 13,809). Build 141 caps
-  it: only shaders a mission really uses are prepared, at most 8,000.
-- **GPU:** about 15-19 ms per frame in fights at 60: close to the 16.7 ms a 60 fps frame allows, which is why big
+**What it shows**
+- **Smoothness:** hitches went from 12 to **0**, and the worst 10% of 60 fps play rose from 31 to 45 fps.
+- **CPU:** the render thread dropped from up to 99% to **76%** (average 73% -> **29%**): fights at 60 are no longer
+  held back by the CPU.
+- **RAM:** build 141 is back to **2.2 GB** at the start (from 2.9 GB) and peaks lower (2.9 instead of 3.6 GB).
+- **GPU** is now the limit at 60: 15-19 ms per frame in fights, close to the 16.7 ms a 60 fps frame allows, so big
   fights stay around 45-55.
+- **Heat:** at 60 the iPad turns warm within about a minute in most runs; at 30 it took over 4 minutes.
 
 ## Changelog
 
