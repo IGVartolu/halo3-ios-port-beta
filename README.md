@@ -7,7 +7,7 @@ arm64 and runs directly on iPadOS, with graphics on Metal (through MoltenVK) and
 > Playing requires your **own Halo 3 Xbox 360 disc + Shaders pack**. Halo is a trademark of Microsoft. This project is not
 > affiliated with Microsoft, 343 Industries or Bungie.
 
-## Status: BETA (v2.0.0, build 141)
+## Status: BETA (v3.0.0, build 150)
 Tested on:
 - iPad mini 8 (A20 Pro chip, 12 GB, 60 Hz screen, iPadOS 27.2): main test device
 - iPhone 17 Pro: steady 30 fps on Sierra 117 at high settings
@@ -21,7 +21,8 @@ Tested on:
   - **30** matches the console: the most stable, coolest and best for long sessions
   - **40** (new): smoother than 30 and cooler than 60; a steady 40 on The Ark on iPad. Perfectly even on
     120 Hz screens (every third refresh); on 60 Hz screens frames alternate between one and two refreshes
-  - **60** (experimental): 60 in quiet parts, about 45-55 in big fights, more heat
+  - **60**: on iPad an average of **58 fps on The Storm**, about 50-55 in the biggest fights, and the iPad
+    **stays cool** in most sessions (it used to turn warm within about a minute)
 - **Cutscenes play correctly at every frame rate**: they run at the game's own 30 and the story continues into the
   next mission
 - **Play styles** at the top of the launcher: Best look, Balanced, Cool & battery or Custom, with a recommendation
@@ -31,6 +32,9 @@ Tested on:
 - **Less RAM**: each mission prepares only the shaders it really uses, and the last mission's shaders, textures and
   buffers are freed when you change mission
 - A shader backup in the app's folder, and a button to save it elsewhere
+- **Checkpoints from another frame rate**: a save made at 30 continues at 60 (or the other way round), and dying
+  brings you back to your last checkpoint
+- **Loading screens use far less CPU**: the game no longer spins while it waits (main thread 55% -> 7% busy)
 - Touch controls: a floating joystick, drag-to-look with adjustable look speed, a D-pad and an editable
   layout; Bluetooth game controllers are supported too
 - App switching: graphics and sound pause and resume
@@ -42,8 +46,10 @@ Tested on:
 **Known issues**
 - **Small graphical glitches** can sometimes appear on the **Hunter's shooting effect** and on the **Scarab**
   (seen on The Storm).
-- **Frame rate 60** is experimental: big fights run at about 45-55 fps, and the device gets warm within a few minutes.
-- At 30 or 40 the device stays cool much longer than at 60. Cool & battery helps too.
+- At 60 fps the **Hunter's shots** can make the sound glitch a little.
+- **iPhones** have less GPU headroom than the iPad: on big levels like Outskirts an iPhone 17 Pro holds 30 fps most of
+  the time but dips to about 20 in heavy moments.
+- At 30 or 40 the device stays cool longer than at 60. Cool & battery helps too.
 - The **first visit** to a mission prepares its shaders while you play: a few short hitches the first time, gone on
   later visits.
 - Heavy fights can dip below 30 fps at 1728 x 960 and above.
@@ -64,7 +70,13 @@ of the heaviest missions). Cutscenes (30 fps by design) are left out of the fps 
 | 131 | 1152 x 640 | 60 | low | 93 / 214 | 46% | 54 | 45 | 15.2 ms | 66% / 96% | 3 | 2.7 / 3.6 GB | warm after 0:39 |
 | 140 | 1152 x 640 | 60 | high | 87 / 174 | 38% | 52 | 45 | 18.8 ms | 40% / 82% | 1 | 2.9 / 3.6 GB | warm after 3:45 |
 | **141** | **1152 x 640** | **60** | **high** | 95 / 186 | 47% | **54** | **45** | 18.6 ms | **29% / 76%** | **0** | **2.2 / 2.9 GB** | warm after 0:45 |
-| **141** | **1152 x 640** | **30** | **high** | 85 / 184 | 33% | **29** | **29** | (capped) | **12% / 23%** | **0** | **2.2 / 2.9 GB** | warm after 1:45 |
+| 141 | 1152 x 640 | 30 | high | 85 / 184 | 33% | 29 | 29 | (capped) | 12% / 23% | 0 | 2.2 / 2.9 GB | warm after 1:45 |
+| 142 | 1152 x 640 | 60 | high | 85 / 211 | 34% | 53 | 42 | 16.9 ms | 38% / 88% | 1 | 1.7 / 2.6 GB | stayed cool (7:25) |
+| 143 | 1152 x 640 | 60 | high | 92 / 193 | 47% | 58 | 51 | 15.3 ms | 38% / 90% | 0 | 1.8 / 2.8 GB | stayed cool (9:45) |
+| 144 | 1152 x 640 | 60 | high | 88 / 183 | 39% | 58 | 52 | 15.5 ms | 34% / 85% | 1 | 2.0 / 2.8 GB | stayed cool (8:50) |
+| 144 | 1152 x 640 | 60 | high | 87 / 181 | 41% | 58 | 50 | 15.4 ms | 32% / 82% | 0 | 2.2 / 2.8 GB | warm after 1:45 (iPad started warm) |
+| 146 | 1152 x 640 | 60 | high | 86 / 197 | 38% | 59 | 55 | 15.1 ms | 32% / 71% | 0 | 2.2 / 2.9 GB | stayed cool (9:05) |
+| **149 / 150** | **1152 x 640** | **60** | **high** | 85 / 181 | 40% | **58** | **53** | **15.3 ms** | **29% / 80%** | **0** | **2.2 / 2.8 GB** | **stayed cool (7:45)** |
 
 - **Graphics:** high = draw distance 1x, model detail high, grass on, textures high; low = short, low, off, medium.
 - **Fight load:** how much shooting and action was on screen, measured as effect updates per frame (gunfire,
@@ -77,10 +89,27 @@ of the heaviest missions). Cutscenes (30 fps by design) are left out of the fps 
 - **RAM start:** 30 seconds into the mission. **Heat:** time in the mission until iPadOS reports "warm"; it never went
   above warm.
 - **GPU** at 30 fps is capped: the iPad lowers its clock to fill each frame, so that number is not comparable.
+- **Worst 10%** for builds 142 and later: the slowest tenth of the seconds in the mission (cutscenes left out); by that
+  method build 141 at 60 is 41.
+- **CPU** for builds 142 and later: the drawing thread (it records the GPU commands), from the built-in profiler.
 - **Resolution:** every run in this table used 1152 x 640, so it does not explain the heat differences; a lower
   resolution (576 x 320) or Frame rate 30 / 40 means less GPU work and a cooler device.
 
-**What it shows**
+**What builds 142-150 changed** (the "3.0" work: measured first, then changed, one step per build)
+- **Effects on the GPU: 6.3 ms -> 1.0 ms per frame.** Explosions, gunfire, contrails and sparks are updated on the
+  GPU by many small jobs. Metal ran them strictly one after another; now they run side by side (our MoltenVK).
+  The average at 60 rose from **53 to 58 fps** and the worst 10% from **41 to 53 fps**.
+- **Heat at 60:** **5 of 6 sessions stayed cool** for the whole 7-10 minutes (before: warm after about a minute).
+  The one warm session started on an iPad that was already warm.
+- **GPU per frame: 18.6 -> 15.3 ms**, under the 16.7 ms a 60 fps frame allows, so there is headroom now.
+- **Less CPU while loading:** the game spun in its loading-screen wait (up to 140 million turns per loading screen,
+  its main thread 55% busy); it now rests 1 ms between checks (7% busy), with the same loading time.
+- **Less CPU in play:** streamed game data is no longer hash-checked a second time, and touch input is read at the
+  game's frame rate instead of the screen's.
+- **Measured and left out:** clearing inside open drawing passes (every such clear came with a real switch of
+  targets) and skipping depth saves (only 2% are thrown away unread): nothing to gain, so no change.
+
+**What it showed up to build 141**
 - **Smoothness:** hitches went from 12 to **0**, and the worst 10% of 60 fps play rose from 31 to 45 fps.
 - **CPU:** the render thread dropped from up to 99% to **76%** (average 73% -> **29%**): fights at 60 are no longer
   held back by the CPU.
@@ -109,13 +138,31 @@ session ever went above warm**. Times are from starting the game.
 | **60** | 140 | The Storm (high, 9 min) | after 4:45 |
 | **60** | 141 | The Storm (high, 9 min) | after 1:20 |
 | **30** | 141 | The Storm + Floodgate (high, 7 min) | after 2:20 |
+| **60** | 142 | The Storm + Floodgate (high, 7 min) | **never** |
+| **60** | 143 | The Storm + Floodgate (high, 10 min) | **never** |
+| **60** | 144 | The Storm + Floodgate (high, 9 min) | **never** |
+| **60** | 144 | The Storm + Floodgate (high, 9 min, iPad already warm at the start) | after 1:45 |
+| **60** | 146 | The Storm + Floodgate (high, 9 min) | **never** |
+| **60** | 149 | The Storm + Floodgate (high, 8 min) | **never** |
 
-**In short:** at 60 fps the iPad usually turns warm after **1-1.5 min**, at 30 fps after **2:20-4:40**: about **2-4 times
-later**. 30 and 40 are the better choice for long sessions; 60 is best kept for shorter ones.
+**In short:** up to build 141, 60 fps made the iPad warm after **1-1.5 min**. Since builds 142-143, **60 fps stays
+cool** in 5 of 6 sessions of 7-10 minutes. 30 and 40 remain the coolest choice for very long sessions.
 
 ## Changelog
 
-**Build 141** (latest, `Halo3-2.0.0-141.ipa`)
+**Build 150: version 3.0** (latest, `Halo3-3.0.0-150.ipa`)
+- **Effects side by side on the GPU**: 6.3 -> 1.0 ms per frame; The Storm at 60 from 53 to 58 fps average, worst 10%
+  from 41 to 53 fps, and the iPad stays cool at 60
+- **Checkpoints from another frame rate**: no more endless reloading of a level (Outskirts at 60 fps on iPhone), the
+  checkpoint continues at the frame rate you picked, and dying brings you back to your last checkpoint
+- **Loading screens**: the game rests between checks instead of spinning (CPU 55% -> 7%), in every play style
+- **App icon on iPhone** (it was missing; iPads already had it)
+- Play-style options follow the last style you picked, also after you change a setting (like 60 fps)
+- Less CPU: streamed data is no longer hash-checked twice; touch is read at the game's frame rate
+- New measurements in the log: effect time per frame, why drawing passes end, depth saves, loading waits, repeated
+  level loads
+
+**Build 141** (`Halo3-2.0.0-141.ipa`)
 - Less CPU work in fights: MoltenVK no longer walks thousands of buffers for every pass
 - Less RAM: missions prepare only the shaders they really use (at most 8,000), on every device
 
@@ -155,14 +202,14 @@ Full notes: see [Releases](../../releases).
 
 ## Plan
 
-1. **CPU:** the next big part of the CPU's work per frame is packing the game's shader constants (about a third of
-   the busiest thread); making that cheaper brings 60 fps fights closer to 60 and lowers heat at 30 and 40.
-2. **RAM:** keep a mission's memory flat across visits (build 141's cap), and give back more of a finished
-   mission's memory in the menu.
-3. **GPU:** particles and effects are the biggest single GPU cost in big fights; cheaper effects would help 60 fps
-   and heat.
-4. **Faster first start after an update** (iOS forgets its compiled shaders when the app is reinstalled).
-5. **Hunter and Scarab effect glitches:** find and fix them.
+1. **GPU, dynamic resolution** (Cool & battery): when a frame gets heavy, draw it slightly smaller for a moment so the
+   frame rate holds; mainly for iPhones, which have the least headroom.
+2. **GPU, particles and decals:** the drawing pass with smoke, fire and decals is the most expensive one (about
+   3.6 ms on iPad, far more on iPhone); drawing particles at a lower resolution would cut that.
+3. **CPU, shader constants:** packing the game's shader constants is the drawing thread's biggest job; making it
+   cheaper lowers CPU heat and helps the busiest fights.
+4. **Faster first visits:** fewer short hitches while a mission learns its shaders.
+5. **Hunter and Scarab effect glitches**, and the Hunter's sound at 60 fps.
 
 ## How it works
 
