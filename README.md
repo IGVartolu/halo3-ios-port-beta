@@ -10,12 +10,12 @@ and runs directly on iPadOS, with graphics on Metal (through MoltenVK) and sound
 **Download:** the latest IPA is on the [Releases](../../releases) page. Install it **over** the existing app: never
 delete the app (that deletes your disc files, shader pack and saves).
 
-## Status: BETA (v3.0.0, build 150)
+## Status: BETA (v3.1.0, build 167)
 
 Tested on the **iPad mini 8** (A20 Pro, main test device), **iPhone 17 Pro** and **iPhone Air**.
 
 **Works**
-- Boot, menus and the campaign: **Sierra 117, Crow's Nest, Outskirts, The Storm, Floodgate and The Ark** are playable,
+- Boot, menus and the campaign: **Sierra 117, Crow's Nest, Outskirts, The Storm, Floodgate, The Ark and The Citadel** are playable,
   with shooting, AI, vehicles, cutscenes, sound and checkpoints
 - **Frame rate 30, 40 or 60**: 30 is the steadiest and coolest; 40 is smoother and still cool; **60 averages 58 fps on
   The Storm** on iPad and stays cool in most sessions
@@ -23,22 +23,25 @@ Tested on the **iPad mini 8** (A20 Pro, main test device), **iPhone 17 Pro** and
 - Checkpoints made at another frame rate continue at the one you picked
 - Touch controls (floating joystick, drag-to-look, editable layout) and Bluetooth controllers
 - A native launcher with settings, disc and shader-pack checks, and a performance HUD
+- **Mods** (new, work in progress): **Unlock all missions** lets you pick any mission and starting point
 
 > **Tip:** 1152 x 640 at Frame rate 30 or 40 gives the steadiest play. 1728 x 960 and higher look sharper; there the
 > GPU sets the pace at about 30 fps.
 
-**Known issues** (in build 150; the Scarab and tank issues are seen on The Storm, the only mission tested for them so far)
+**Known issues** (in build 167)
 - **Scorpion tank:** a shell fired at the ground or at an enemy can also damage your own tank and push it backwards.
 - **Scarab:** it does not respond well, and the enemies that try to get out of it glitch away downwards. Small
-  graphical glitches on it too.
-- **Hunters:** their shooting sound glitches (mostly at 60 fps), and a small glitch on their shooting effect.
+  graphical glitches on it too. A first fix is in 3.1 but not tested yet.
+- **Hunters:** their shooting sound can glitch above 30 fps (better in 3.1, not gone), and a small glitch on their
+  shooting effect.
 - **Guilty Spark (the Oracle):** the sound of his eye beam glitches (also when he shoots the door), and the beam effect
   can be missing.
-- The tank, Hunter and Oracle issues are being measured: the next build logs what each shell hits, sounds that cut
-  out, and beam drawing.
+- **The Citadel** is the heaviest level so far: the GPU sets the pace there and busy moments drop to about 20-30 fps
+  at 1152 x 640. Leave Motion blur off for the best frame rate.
 - **iPhones** have less GPU headroom than the iPad: on big levels like Outskirts an iPhone 17 Pro holds 30 fps most of
   the time but dips to about 20 in heavy moments.
 - The **first visit** to a mission has a few short hitches while it prepares its shaders; later visits are smooth.
+- **Mods** are a work in progress: only Unlock all missions works for now.
 - Older iPhones (A15 chip and earlier) are too slow for the campaign. The ABI 6 ("bindless") shader pack does not run;
   use the ABI 5 pack.
 
@@ -62,13 +65,16 @@ still stayed cool for all 21 minutes.
 
 All measurements, build by build, with CPU, RAM, hitches and heat: **[PERFORMANCE.md](PERFORMANCE.md)**.
 
-## What's new in 3.0 (build 150)
-- **Effects side by side on the GPU** (6.3 -> 1.0 ms a frame): 60 fps from 53 to 58 average, and the iPad stays cool
-- **Checkpoints from another frame rate**: no more endless reloading of a level, and dying brings you back to your
-  last checkpoint
-- **Loading screens** use far less CPU (55% -> 7%)
-- **App icon on iPhone**
-- Play-style options follow the last style you picked
+## What's new in 3.1 (build 167)
+- **Mods menu** (work in progress) with **Unlock all missions**: every mission and starting point in Campaign. Your
+  save is not changed; turn it off to see your real progress again
+- **New launcher look**: Halo 3 style, your own backgrounds (put pictures in **Files › Halo 3 › Backgrounds**), clear
+  resolution names (like 1920 x 1067), short explanations, and layouts for iPhone
+- **New resolutions** 1536 x 853 and 1920 x 1067, and an **Ultra** play style
+- **Motion blur off by default** (faster; turn it on in Graphics if you like it)
+- **Frame rate keeps your play style**: picking 60 fps no longer switches you to Custom
+- **Fixed two crashes** in fights (a shot or blast whose owner was already gone)
+- Better Hunter sound above 30 fps, less RAM after a mission
 
 Older builds: **[CHANGELOG.md](CHANGELOG.md)**.
 

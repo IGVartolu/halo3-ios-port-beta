@@ -1,6 +1,15 @@
 # Changelog
 
-**Build 150: version 3.0** (latest, `Halo3-3.0.0-150.ipa`)
+**Build 167: version 3.1** (latest, `Halo3-3.1.0-167.ipa`)
+- New: **Mods** (work in progress) with **Unlock all missions**; the save is not changed
+- New: Halo 3 style launcher, your own backgrounds (Files › Halo 3 › Backgrounds), iPhone layouts, clearer texts
+- New: resolutions 1536 x 853 and 1920 x 1067, Ultra play style
+- Changed: Motion blur off by default and no longer part of a play style; frame rate no longer makes the style Custom
+- Fixed: two crashes in fights (a shot or blast whose owner was already removed)
+- Improved: Hunter sound above 30 fps, RAM given back at mission changes, GPU memory heaps off by default
+- First fix for the Scarab (not tested yet)
+
+**Build 150: version 3.0** (`Halo3-3.0.0-150.ipa`)
 - **Effects side by side on the GPU**: 6.3 -> 1.0 ms per frame; The Storm at 60 from 53 to 58 fps average, worst 10%
   from 41 to 53 fps, and the iPad stays cool at 60
 - **Checkpoints from another frame rate**: no more endless reloading of a level (Outskirts at 60 fps on iPhone), the
