@@ -29,9 +29,6 @@ Tested on the **iPad mini 8** (A20 Pro, main test device), **iPhone 17 Pro** and
 > GPU sets the pace at about 30 fps.
 
 **Known issues** (in build 167)
-- **Scorpion tank:** a shell fired at the ground or at an enemy can also damage your own tank and push it backwards.
-- **Scarab:** it does not respond well, and the enemies that try to get out of it glitch away downwards. Small
-  graphical glitches on it too. A first fix is in 3.1 but not tested yet.
 - **Hunters:** their shooting sound can glitch above 30 fps (better in 3.1, not gone), and a small glitch on their
   shooting effect.
 - **Guilty Spark (the Oracle):** the sound of his eye beam glitches (also when he shoots the door), and the beam effect
@@ -73,6 +70,8 @@ All measurements, build by build, with CPU, RAM, hitches and heat: **[PERFORMANC
 - **New resolutions** 1536 x 853 and 1920 x 1067, and an **Ultra** play style
 - **Motion blur off by default** (faster; turn it on in Graphics if you like it)
 - **Frame rate keeps your play style**: picking 60 fps no longer switches you to Custom
+- **Fixed the Scarab** (it responds properly, enemies leaving it no longer glitch away) and the **Scorpion tank**
+  (your own shell no longer damages or pushes your tank)
 - **Fixed two crashes** in fights (a shot or blast whose owner was already gone)
 - Better Hunter sound above 30 fps, less RAM after a mission
 
@@ -87,7 +86,7 @@ Older builds: **[CHANGELOG.md](CHANGELOG.md)**.
 3. **CPU, shader constants:** packing the game's shader constants is the drawing thread's biggest job; making it
    cheaper lowers CPU heat and helps the busiest fights.
 4. **Faster first visits:** fewer short hitches while a mission learns its shaders.
-5. **Glitches:** the tank hitting itself, Guilty Spark's and the Hunters' shooting sounds and effects, the Scarab.
+5. **Glitches:** Guilty Spark's and the Hunters' shooting sounds and effects.
 
 ## How it works
 

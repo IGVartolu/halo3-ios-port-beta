@@ -7,7 +7,8 @@
 - Changed: Motion blur off by default and no longer part of a play style; frame rate no longer makes the style Custom
 - Fixed: two crashes in fights (a shot or blast whose owner was already removed)
 - Improved: Hunter sound above 30 fps, RAM given back at mission changes, GPU memory heaps off by default
-- First fix for the Scarab (not tested yet)
+- Fixed: the **Scarab** responds properly and enemies leaving it no longer glitch away downwards
+- Fixed: the **Scorpion tank**'s own shell no longer damages or pushes it
 
 **Build 150: version 3.0** (`Halo3-3.0.0-150.ipa`)
 - **Effects side by side on the GPU**: 6.3 -> 1.0 ms per frame; The Storm at 60 from 53 to 58 fps average, worst 10%
