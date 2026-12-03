@@ -1,6 +1,17 @@
 # Changelog
 
-**Build 167: version 3.1** (latest, `Halo3-3.1.0-167.ipa`)
+**Build 175: version 3.2** (latest, `Halo3-3.2.0-175.ipa`)
+- New: **external display**: a monitor or TV over USB-C / HDMI shows the game; the device stays the controller
+- Improved: **iPhone 14 and older (A15 and below)**: about 20 fps in play from about 15, 16-bit textures, new Low
+  texture quality as their default, switches under Graphics › A15 and older (newer devices unchanged)
+- Everything from build 171 below
+
+**Build 171: version 3.2** (not released on its own)
+- New: **MetalFX upscaling**, on by default: Apple's MetalFX enlarges the picture to the full screen (1152 x 640 to
+  2316 x 1303 on the iPad mini), much sharper than the plain stretch. Switch in Graphics; every resolution and frame rate
+- Result: The Storm at 60 fps, 1152 x 640: 58 fps average in play, worst 10% 56 fps, 0 hitches in play
+
+**Build 167: version 3.1** (`Halo3-3.1.0-167.ipa`)
 - New: **Mods** (work in progress) with **Unlock all missions**; the save is not changed
 - New: Halo 3 style launcher, your own backgrounds (Files › Halo 3 › Backgrounds), iPhone layouts, clearer texts
 - New: resolutions 1536 x 853 and 1920 x 1067, Ultra play style

@@ -22,7 +22,8 @@ From the game's own logs during normal play on the **iPad mini 8 (A20 Pro, 12 GB
 | 144 | 60 | high | 58 | 52 | 15.5 ms | 34% / 85% | 1 | 2.0 / 2.8 GB | stayed cool (8:50) |
 | 144 | 60 | high | 58 | 50 | 15.4 ms | 32% / 82% | 0 | 2.2 / 2.8 GB | warm after 1:45 (iPad started warm) |
 | 146 | 60 | high | **59** | **55** | 15.1 ms | 32% / 71% | 0 | 2.2 / 2.9 GB | stayed cool (9:05) |
-| **149 / 150** | **60** | **high** | **58** | **53** | **15.3 ms** | **29% / 80%** | **0** | **2.2 / 2.8 GB** | **stayed cool (7:45)** |
+| 149 / 150 | 60 | high | 58 | 53 | 15.3 ms | 29% / 80% | 0 | 2.2 / 2.8 GB | stayed cool (7:45) |
+| **170 / 171 (MetalFX on)** | **60** | **high** | **58** | **56** | **14.5 ms** | **45% / 85%** | **0** | **2.5 / 3.4 GB** | **warm after 1:00** |
 
 - **Worst 10%:** the slowest tenth of the seconds in the mission.
 - **CPU:** the busiest thread, the one that records the GPU's work.
@@ -41,8 +42,28 @@ The Ark at **1728 x 960**, 60 fps setting, high graphics, build 149, **21 minute
 
 At this resolution the GPU sets the pace (about 30 fps, whatever the FPS setting), and the iPad still stayed cool.
 
+## MetalFX upscaling (version 3.2)
+
+The Storm, 1152 x 640, 60 fps setting, high graphics, HUD on, build 170, 7.5 minutes of play:
+
+| What | Result |
+|---|---|
+| Pictures upscaled by MetalFX | **every frame** (1152 x 640 to 2316 x 1303), never a fallback |
+| Average fps in play | **58.4** (58.6 over 5-second windows; half of them a flat 60) |
+| Worst 10% | **56 fps** (best so far) |
+| Hitches in play | **0** (only the mission load and the switch to Floodgate) |
+| GPU per frame | **14.5 ms** of the 16.7 ms 60 fps allows |
+| Heat | warm after about a minute, never past warm |
+
+MetalFX costs almost nothing: the GPU stays under the 60 fps budget with it on, so the sharper picture is free.
+At a 40 fps setting the same scene held a flat 40 fps (worst 10% 38.6) with MetalFX on.
+
 ## What changed
 
+- **Build 175 (version 3.2):** external display support; iPhone 14 and older (A15) about 20 fps in play from about
+  15, with 16-bit textures and Low texture quality (tester's estimate, iPhone 14).
+- **Build 171 (version 3.2):** MetalFX upscaling on by default: a sharp full-screen picture from 1152 x 640 with the
+  frame rate of 1152 x 640.
 - **Builds 142-150 (version 3.0):** effects on the GPU now run side by side (6.3 -> 1.0 ms a frame). The Storm at 60
   went from 53 to 58 fps average and from 41 to 53 in the worst 10%, and the iPad now stays cool at 60 in most
   sessions (before: warm after about a minute).

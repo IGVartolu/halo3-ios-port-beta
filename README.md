@@ -10,7 +10,7 @@ and runs directly on iPadOS, with graphics on Metal (through MoltenVK) and sound
 **Download:** the latest IPA is on the [Releases](../../releases) page. Install it **over** the existing app: never
 delete the app (that deletes your disc files, shader pack and saves).
 
-## Status: BETA (v3.1.0, build 167)
+## Status: BETA (v3.2.0, build 175)
 
 Tested on the **iPad mini 8** (A20 Pro, main test device), **iPhone 17 Pro** and **iPhone Air**.
 
@@ -18,7 +18,11 @@ Tested on the **iPad mini 8** (A20 Pro, main test device), **iPhone 17 Pro** and
 - Boot, menus and the campaign: **Sierra 117, Crow's Nest, Outskirts, The Storm, Floodgate, The Ark and The Citadel** are playable,
   with shooting, AI, vehicles, cutscenes, sound and checkpoints
 - **Frame rate 30, 40 or 60**: 30 is the steadiest and coolest; 40 is smoother and still cool; **60 averages 58 fps on
-  The Storm** on iPad and stays cool in most sessions
+  The Storm** on iPad, with no hitches in play
+- **MetalFX upscaling** (new in 3.2, on by default): Apple's MetalFX makes the picture sharp on the full screen, so a
+  lower resolution like 1152 x 640 looks much better at the same frame rate
+- **External display** (new in 3.2): connect a monitor or TV over USB-C / HDMI and the game plays on it, with your
+  iPad or iPhone as the controller
 - **Play styles** (Best look, Balanced, Cool & battery, Custom) with a recommendation for your device
 - Checkpoints made at another frame rate continue at the one you picked
 - Touch controls (floating joystick, drag-to-look, editable layout) and Bluetooth controllers
@@ -28,7 +32,7 @@ Tested on the **iPad mini 8** (A20 Pro, main test device), **iPhone 17 Pro** and
 > **Tip:** 1152 x 640 at Frame rate 30 or 40 gives the steadiest play. 1728 x 960 and higher look sharper; there the
 > GPU sets the pace at about 30 fps.
 
-**Known issues** (in build 167)
+**Known issues** (in build 175)
 - **Hunters:** their shooting sound can glitch above 30 fps (better in 3.1, not gone), and a small glitch on their
   shooting effect.
 - **Guilty Spark (the Oracle):** the sound of his eye beam glitches (also when he shoots the door), and the beam effect
@@ -39,8 +43,8 @@ Tested on the **iPad mini 8** (A20 Pro, main test device), **iPhone 17 Pro** and
   the time but dips to about 20 in heavy moments.
 - The **first visit** to a mission has a few short hitches while it prepares its shaders; later visits are smooth.
 - **Mods** are a work in progress: only Unlock all missions works for now.
-- Older iPhones (A15 chip and earlier) are too slow for the campaign. The ABI 6 ("bindless") shader pack does not run;
-  use the ABI 5 pack.
+- Older iPhones (A15 chip and earlier, like the iPhone 14) are playable at about 20 fps since 3.2, but some graphics
+  glitch (characters, the first-person weapon). The ABI 6 ("bindless") shader pack does not run there; use the ABI 5 pack.
 
 ## Performance at a glance
 
@@ -54,13 +58,32 @@ At 60 fps, oldest build first:
 | 131 | The Storm | 1152 x 640 | high | 50 | 42 | 16.9 ms | warm after 0:55 |
 | 141 (before 3.0) | The Storm | 1152 x 640 | high | 53 | 41 | 18.6 ms | warm after 1:20 |
 | 146 (best session so far) | The Storm | 1152 x 640 | high | **59** | **55** | 15.1 ms | **stayed cool (9 min)** |
-| **149 / 150 (3.0)** | The Storm | 1152 x 640 | high | **58** | **53** | **15.3 ms** | **stayed cool (8 min)** |
+| 149 / 150 (3.0) | The Storm | 1152 x 640 | high | 58 | 53 | 15.3 ms | stayed cool (8 min) |
+| **170 / 171 (3.2, MetalFX on)** | The Storm | 1152 x 640 → **2316 x 1303** | high | **58** | **56** | **14.5 ms** | warm after 1:00, never hotter |
 | 149 (record: highest resolution) | The Ark | **1728 x 960** | high | 33 | 26 | 28.7 ms | **never warm (21 min)** |
+
+**3.2 with MetalFX:** the best worst-10% so far (56 fps), **no hitches in 7.5 minutes of play**, and MetalFX upscaled
+every single frame to the iPad's full screen (2316 x 1303) at almost no GPU cost.
 
 The Ark at 1728 x 960 is the highest resolution measured: there the GPU sets the pace (about 30 fps), and the iPad
 still stayed cool for all 21 minutes.
 
 All measurements, build by build, with CPU, RAM, hitches and heat: **[PERFORMANCE.md](PERFORMANCE.md)**.
+
+## What's new in 3.2 (build 175)
+- **MetalFX upscaling, on by default:** the last step that stretches the picture to the screen now uses Apple's
+  MetalFX instead of a plain stretch. 1152 x 640 is enlarged to the full screen (2316 x 1303 on the iPad mini) and looks
+  much sharper, at almost no cost. Switch: **Graphics › MetalFX upscaling**; it works at every resolution and frame rate
+- **Result** (The Storm, 1152 x 640, 60 fps, MetalFX on): **58 fps** average in play, worst 10% **56 fps**, GPU
+  14.5 ms a frame, **0 hitches** in play. Details: [PERFORMANCE.md](PERFORMANCE.md)
+- On devices without MetalFX the game uses the normal stretch by itself
+- **External display:** connect a monitor or TV (USB-C, or an HDMI adapter). Connected before Play, the game fills
+  the monitor at its own resolution (MetalFX enlarges to it); plugged in during play, the picture moves over at once.
+  Your device keeps the touch controls and HUD (a controller works too); unplug and the game comes back to the device.
+  With Stage Manager on, iPadOS may use the monitor as a second desktop: turn it off for a full-screen picture
+- **iPhone 14 and older (A15 and below):** much smoother (about 20 fps in play, from about 15): textures are kept
+  16-bit and default to the new **Low** quality, as these chips have to unpack every texture. New switches under
+  **Graphics › A15 and older**. Newer iPhones and iPads keep the full-quality paths
 
 ## What's new in 3.1 (build 167)
 - **Mods menu** (work in progress) with **Unlock all missions**: every mission and starting point in Campaign. Your
