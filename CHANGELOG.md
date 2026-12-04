@@ -7,6 +7,8 @@
 - Everything from build 171 below
 
 **Build 171: version 3.2** (not released on its own)
+- MetalFX: a sharp picture at about twice the fps of the old sharp setting (1152 x 640 + MetalFX 58 fps vs 1728 x 960
+  about 30), and smoother: worst 10% 56 fps (53 in 3.0)
 - New: **MetalFX upscaling**, on by default: Apple's MetalFX enlarges the picture to the full screen (1152 x 640 to
   2316 x 1303 on the iPad mini), much sharper than the plain stretch. Switch in Graphics; every resolution and frame rate
 - Result: The Storm at 60 fps, 1152 x 640: 58 fps average in play, worst 10% 56 fps, 0 hitches in play

@@ -56,6 +56,16 @@ The Storm, 1152 x 640, 60 fps setting, high graphics, HUD on, build 170, 7.5 min
 | Heat | warm after about a minute, never past warm |
 
 MetalFX costs almost nothing: the GPU stays under the 60 fps budget with it on, so the sharper picture is free.
+
+**Why this means more fps:** a sharp picture used to need a high resolution. At 1728 x 960 the GPU sets the pace at
+about 30 fps (The Ark: 33 average, worst 10% 26). With MetalFX, 1152 x 640 (less than half the pixels) looks sharp on
+the full screen and plays at 58 fps (worst 10% 56): about **twice the frame rate** for a sharp picture, and smoother in
+the slowest moments than 3.0 (worst 10% 53 -> 56).
+
+| Sharp picture | Resolution the game draws | Average fps | Worst 10% |
+|---|---|---|---|
+| 3.0: high resolution | 1728 x 960 | ~30-33 | 26 |
+| **3.2: MetalFX** | 1152 x 640 → 2316 x 1303 | **58** | **56** |
 At a 40 fps setting the same scene held a flat 40 fps (worst 10% 38.6) with MetalFX on.
 
 ## What changed

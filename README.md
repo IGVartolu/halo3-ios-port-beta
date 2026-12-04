@@ -20,7 +20,8 @@ Tested on the **iPad mini 8** (A20 Pro, main test device), **iPhone 17 Pro** and
 - **Frame rate 30, 40 or 60**: 30 is the steadiest and coolest; 40 is smoother and still cool; **60 averages 58 fps on
   The Storm** on iPad, with no hitches in play
 - **MetalFX upscaling** (new in 3.2, on by default): Apple's MetalFX makes the picture sharp on the full screen, so a
-  lower resolution like 1152 x 640 looks much better at the same frame rate
+  lower resolution like 1152 x 640 looks much better: sharp **and** smooth, about twice the fps of the old sharp
+  setting (1728 x 960)
 - **External display** (new in 3.2): connect a monitor or TV over USB-C / HDMI and the game plays on it, with your
   iPad or iPhone as the controller
 - **Play styles** (Best look, Balanced, Cool & battery, Custom) with a recommendation for your device
@@ -74,6 +75,10 @@ All measurements, build by build, with CPU, RAM, hitches and heat: **[PERFORMANC
 - **MetalFX upscaling, on by default:** the last step that stretches the picture to the screen now uses Apple's
   MetalFX instead of a plain stretch. 1152 x 640 is enlarged to the full screen (2316 x 1303 on the iPad mini) and looks
   much sharper, at almost no cost. Switch: **Graphics › MetalFX upscaling**; it works at every resolution and frame rate
+- **More fps, smoother play:** before, a sharp picture meant a high resolution like 1728 x 960, where the GPU holds
+  about **30 fps**. With MetalFX the game draws 1152 x 640 (less than half the pixels) and MetalFX makes it sharp on
+  the full screen: **58 fps** on The Storm, about **twice the frame rate** for a sharp picture. The slowest moments got
+  smoother too: worst 10% **56 fps** (53 in 3.0), and **0 hitches** in play
 - **Result** (The Storm, 1152 x 640, 60 fps, MetalFX on): **58 fps** average in play, worst 10% **56 fps**, GPU
   14.5 ms a frame, **0 hitches** in play. Details: [PERFORMANCE.md](PERFORMANCE.md)
 - On devices without MetalFX the game uses the normal stretch by itself
