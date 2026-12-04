@@ -15,7 +15,7 @@ delete the app (that deletes your disc files, shader pack and saves).
 Tested on the **iPad mini 8** (A20 Pro, main test device), **iPhone 17 Pro** and **iPhone Air**.
 
 **Works**
-- Boot, menus and the campaign: **Sierra 117, Crow's Nest, Outskirts, The Storm, Floodgate, The Ark and The Citadel** are playable,
+- Boot, menus and the campaign: **Sierra 117, Crow's Nest, Outskirts, The Storm, Floodgate, The Ark and The Covenant ** are playable,
   with shooting, AI, vehicles, cutscenes, sound and checkpoints
 - **Frame rate 30, 40 or 60**: 30 is the steadiest and coolest; 40 is smoother and still cool; **60 averages 58 fps on
   The Storm** on iPad, with no hitches in play
@@ -38,7 +38,7 @@ Tested on the **iPad mini 8** (A20 Pro, main test device), **iPhone 17 Pro** and
   shooting effect.
 - **Guilty Spark (the Oracle):** the sound of his eye beam glitches (also when he shoots the door), and the beam effect
   can be missing.
-- **The Citadel** is the heaviest level so far: the GPU sets the pace there and busy moments drop to about 20-30 fps
+- **The Covenant** is the heaviest level so far: the GPU sets the pace there and busy moments drop to about 20-30 fps
   at 1152 x 640. Leave Motion blur off for the best frame rate.
 - **iPhones** have less GPU headroom than the iPad: on big levels like Outskirts an iPhone 17 Pro holds 30 fps most of
   the time but dips to about 20 in heavy moments.
