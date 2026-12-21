@@ -1,6 +1,24 @@
 # Changelog
 
-**Build 175: version 3.2** (latest, `Halo3-3.2.0-175.ipa`)
+**Build 192: version 3.3** (latest, `Halo3-3.3.0-192.ipa` on the [Releases](../../releases) page)
+- Improved: **much cooler**: testing tools no longer run during play; The Storm at 40 fps with MetalFX, unplugged:
+  never warm in 17 minutes
+- New: **Testing tools** switch (Performance, off by default)
+- Everything from builds 176-191 below
+
+**Builds 176-191** (not released on their own)
+- New: **multiplayer bots** in Custom Games, up to 15 (Mods › Multiplayer bots, and the gear menu during play). Bots by
+  Halo 3 Reloaded (Jordan, @madebyjordan)
+- New: **shader lists built in** for Sierra 117, Crow's Nest, Outskirts, The Storm, Last Resort and the main menu
+- New: LiveContainer support (not tested yet)
+- Fixed: **freezes** of 0.3 s and more while new shaders were prepared
+- Fixed: frame drops in bot matches (24-34 fps to a steady 40), caused by the sound engine
+- Fixed: a new small shader list could replace a bigger backup; they are joined now
+- Fixed: "Your Xbox 360 Controller is disconnected", loading stuck at 0% and missing menu music on devices that had not
+  been restarted for weeks
+- Fixed: two crashes in fights with vehicles and physics objects
+
+**Build 175: version 3.2** (`Halo3-3.2.0-175.ipa`)
 - New: **external display**: a monitor or TV over USB-C / HDMI shows the game; the device stays the controller
 - Improved: **iPhone 14 and older (A15 and below)**: about 20 fps in play from about 15, 16-bit textures, new Low
   texture quality as their default, switches under Graphics › A15 and older (newer devices unchanged)

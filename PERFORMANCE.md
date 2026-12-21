@@ -24,11 +24,12 @@ From the game's own logs during normal play on the **iPad mini 8 (A20 Pro, 12 GB
 | 146 | 60 | high | **59** | **55** | 15.1 ms | 32% / 71% | 0 | 2.2 / 2.9 GB | stayed cool (9:05) |
 | 149 / 150 | 60 | high | 58 | 53 | 15.3 ms | 29% / 80% | 0 | 2.2 / 2.8 GB | stayed cool (7:45) |
 | **170 / 171 (MetalFX on)** | **60** | **high** | **58** | **56** | **14.5 ms** | **45% / 85%** | **0** | **2.5 / 3.4 GB** | **warm after 1:00** |
+| **192 (3.3, MetalFX on)** | **40** | **high** | **40** | **37** | capped | - | **0** | **2.4 / 3.3 GB** | **never warm (17 min)** |
 
 - **Worst 10%:** the slowest tenth of the seconds in the mission.
-- **CPU:** the busiest thread, the one that records the GPU's work.
+- **CPU:** the busiest thread, the one that records the GPU's work. Not measured in 192: the testing tools are off.
 - **Hitches:** frames of 0.25 s or longer during play.
-- **GPU at 30 fps** is "capped": the iPad lowers its clock to fill each frame, so the number isn't comparable.
+- **GPU at 30 and 40 fps** is "capped": the iPad lowers its clock to fill each frame, so the number isn't comparable.
 - **Heat:** time until iPadOS reports "warm" (its first heat step). No session ever went past warm.
 - **Graphics:** high = draw distance 1x, model detail high, grass on, textures high; low = short, low, off, medium.
 
@@ -41,6 +42,21 @@ The Ark at **1728 x 960**, 60 fps setting, high graphics, build 149, **21 minute
 | 33 | 26 | 28.7 ms | 21% / 37% | 15 | 1.6 / 3.1 GB | **never warm** |
 
 At this resolution the GPU sets the pace (about 30 fps, whatever the FPS setting), and the iPad still stayed cool.
+
+## Heat and freezes (version 3.3)
+
+The Storm, 1152 x 640, 40 fps setting, high graphics, MetalFX on. One session each:
+
+| Build | Fps in play | Freezes in the mission | Heat |
+|---|---|---|---|
+| 190 | drops in busy moments | several | warm after 3:10 |
+| 191 | steady 40 | 0 | warm after 3:00 |
+| **192 (3.3)** | **steady 40** | **0** | **never warm (17 min, unplugged)** |
+
+- **191** stopped the drawing from waiting while a new shader is prepared: that was behind 8 of the 9 freezes in build 190.
+- **192** turned off the testing tools that ran during play. It is not known if the iPad was charging in the 190 and 191
+  sessions, which also warms it.
+- In 192 the whole app used about two thirds of one processor core, and that stayed flat for the whole session.
 
 ## MetalFX upscaling (version 3.2)
 
@@ -70,6 +86,8 @@ At a 40 fps setting the same scene held a flat 40 fps (worst 10% 38.6) with Meta
 
 ## What changed
 
+- **Build 192 (version 3.3):** never warm in 17 minutes at 40 fps, no freezes in play; frame drops in bot matches fixed
+  (24-34 fps to a steady 40, build 190).
 - **Build 175 (version 3.2):** external display support; iPhone 14 and older (A15) about 20 fps in play from about
   15, with 16-bit textures and Low texture quality (tester's estimate, iPhone 14).
 - **Build 171 (version 3.2):** MetalFX upscaling on by default: a sharp full-screen picture from 1152 x 640 with the
