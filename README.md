@@ -10,7 +10,7 @@ and runs directly on iPadOS, with graphics on Metal (through MoltenVK) and sound
 **Download:** the latest IPA is on the [Releases](../../releases) page. Install it **over** the existing app: never
 delete the app (that deletes your disc files, shader pack and saves).
 
-## Status: BETA (v3.3.0, build 192)
+## Status: BETA (v3.3.0, build 216)
 
 Tested on the **iPad mini 8** (A20 Pro, main test device), **iPhone 17 Pro** and **iPhone Air**.
 
@@ -19,8 +19,9 @@ Tested on the **iPad mini 8** (A20 Pro, main test device), **iPhone 17 Pro** and
   with shooting, AI, vehicles, cutscenes, sound and checkpoints
 - **Frame rate 30, 40 or 60**: 30 is the steadiest and coolest; 40 is smoother and still cool; **60 averages 58 fps on
   The Storm** on iPad, with no hitches in play
-- **Multiplayer bots** (new in 3.3): Custom Games against AI Spartans and Elites, up to 15 bots. Tested in Slayer and
-  Capture the Flag
+- **Multiplayer bots**: Custom Games against AI Spartans and Elites, up to 15 bots. Tested in Slayer and
+  Capture the Flag, and on Sandtrap with 11 bots at a steady 40 fps
+- **Campaign bots** (new in build 216, test): up to 3 AI teammates fight beside you in campaign missions
 - **MetalFX upscaling** (on by default): Apple's MetalFX makes the picture sharp on the full screen, so a
   lower resolution like 1152 x 640 looks much better: sharp **and** smooth, about twice the fps of the old sharp
   setting (1728 x 960)
@@ -30,12 +31,13 @@ Tested on the **iPad mini 8** (A20 Pro, main test device), **iPhone 17 Pro** and
 - Checkpoints made at another frame rate continue at the one you picked
 - Touch controls (floating joystick, drag-to-look, editable layout) and Bluetooth controllers
 - A native launcher with settings, disc and shader-pack checks, and a performance HUD
-- **Mods** (work in progress): **Multiplayer bots**, and **Unlock all missions** to pick any mission and starting point
+- **Mods**: **Unlock all missions**, **Unlock all skulls**, **Unlock all armor** and your own **Player name**, plus the
+  multiplayer and campaign bots. Your save is never changed
 
 > **Tip:** 1152 x 640 at Frame rate 30 or 40 gives the steadiest play. 1728 x 960 and higher look sharper; there the
 > GPU sets the pace at about 30 fps.
 
-**Known issues** (in build 192)
+**Known issues** (in build 216)
 - **Hunters:** their shooting sound can glitch above 30 fps (better in 3.1, not gone), and a small glitch on their
   shooting effect.
 - **Guilty Spark (the Oracle):** the sound of his eye beam glitches (also when he shoots the door), and the beam effect
@@ -49,7 +51,7 @@ Tested on the **iPad mini 8** (A20 Pro, main test device), **iPhone 17 Pro** and
 - The **first load** of Sierra 117, Crow's Nest, Outskirts, The Storm and Last Resort can take up to about 90 seconds
   while their shaders are prepared. Other maps can have a few short hitches on the first visits.
 - **LiveContainer** support is in 3.3 but has not been tested yet.
-- **Mods** are a work in progress.
+- **Campaign bots** are new and little tested.
 - Older iPhones (A15 chip and earlier, like the iPhone 14) are playable at about 20 fps since 3.2, but some graphics
   glitch (characters, the first-person weapon). The ABI 6 ("bindless") shader pack does not run there; use the ABI 5 pack.
 
@@ -77,6 +79,28 @@ The Ark at 1728 x 960 is the highest resolution measured: there the GPU sets the
 still stayed cool for all 21 minutes.
 
 All measurements, build by build, with CPU, RAM, hitches and heat: **[PERFORMANCE.md](PERFORMANCE.md)**.
+
+## Bots
+
+The bots come from [Halo 3 Reloaded](https://github.com/madebyjordan/halo-3-reloaded) by Jordan (@madebyjordan), the
+newest version (beta 14) in build 216.
+
+- **Multiplayer bots:** AI Spartans and Elites join your Custom Games lobby as players. They spawn, fight, score and
+  play the objective like people, up to 15 of them (16 players with you), with balanced teams. They stick to a plan,
+  ask each other for help, spread over different routes to an objective and weigh fighting on against running for
+  cover. Turn them on under **Mods › Multiplayer bots**, or change the number during play in the gear menu.
+- **Campaign bots (test):** up to 3 AI teammates in campaign missions. They join in the Campaign lobby, match the
+  mission's difficulty, follow you, take cover, pick up weapons and grenades, climb and jump around the level and rally
+  when a fight starts. Turn them on under **Mods › Bots in Campaign** (start with 1). A mission with bots counts as
+  co-op: checkpoints work, but leaving the mission doesn't save your place. Your Resume Solo Game save is left alone.
+
+## What's new in build 216
+- **Campaign bots** (test) and the **newest multiplayer bots** (Halo 3 Reloaded beta 14): see [Bots](#bots)
+- **Unlock all skulls** and **Unlock all armor** now work; skulls are on by default
+- **Player name**: your own name in the game instead of "Player 1" (Mods › Player name)
+- A little less graphics work per frame with exactly the same picture, and shaders prepared about 10% faster
+- **Fixed:** a physics crash in The Storm
+- Release notes: [Releases](../../releases)
 
 ## What's new in 3.3 (build 192)
 - **Multiplayer bots:** play Custom Games against AI Spartans and Elites that spawn, fight, score and play the objective.
@@ -173,7 +197,7 @@ Older builds: **[CHANGELOG.md](CHANGELOG.md)**.
 ## Credits
 
 - The Halo 3 decompilation project (summers-aaron/halo-3), which this port builds on
-- Multiplayer bots: Halo 3 Reloaded by Jordan (@madebyjordan), https://github.com/madebyjordan/halo-3-reloaded
+- Multiplayer and campaign bots: Halo 3 Reloaded by Jordan (@madebyjordan), https://github.com/madebyjordan/halo-3-reloaded
 - MoltenVK and SPIRV-Tools (Khronos Group)
 - iPad port and app: IGVartolu/IGGhost
 - Everything is done with Claude. I have 0 programming knowledge.

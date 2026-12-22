@@ -1,6 +1,19 @@
 # Changelog
 
-**Build 192: version 3.3** (latest, `Halo3-3.3.0-192.ipa` on the [Releases](../../releases) page)
+**Build 216: version 3.3** (latest, `Halo3-3.3.0-216.ipa` on the [Releases](../../releases) page)
+- New: **campaign bots** (test): up to 3 AI teammates in campaign missions (Mods › Bots in Campaign). Bots by Halo 3
+  Reloaded (Jordan, @madebyjordan)
+- Updated: **multiplayer bots** to Halo 3 Reloaded beta 14: they stick to a plan, help each other, spread over
+  routes; guards and escorts no longer run back and forth to pickups and get stuck less in Assault
+- Fixed: **Unlock all skulls** and **Unlock all armor** now work (they did nothing before); skulls on by default
+- New: **Player name** (Mods): your own name in the game instead of "Player 1"; the save stays the same
+- Improved: a little less graphics work per frame (wasted lightmap reads skipped, full-screen passes no longer load
+  the old picture), same picture; shaders prepared about 10% faster on the loading screen
+- Changed: Testing tools switched off once for everyone (they make the iPad warmer)
+- Fixed: a physics crash in The Storm
+- Everything from builds 193-215 (test builds, not released on their own)
+
+**Build 192: version 3.3** (`Halo3-3.3.0-192.ipa`)
 - Improved: **much cooler**: testing tools no longer run during play; The Storm at 40 fps with MetalFX, unplugged:
   never warm in 17 minutes
 - New: **Testing tools** switch (Performance, off by default)
